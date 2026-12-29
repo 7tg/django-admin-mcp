@@ -4,14 +4,14 @@
 <rect width="800" height="533.333" fill="#fff"/>
 <g transform="translate(70 60)">
 <path fill="none" d="M.5.5h700" filter="url(#xkcdify)" style="stroke:#000" transform="translate(0 423.333)"/>
-<text y="6" dy=".71em" text-anchor="middle" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(61.217 423.333)">May</text>
-<text y="6" dy=".71em" text-anchor="middle" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(143.726 423.333)">June</text>
-<text y="6" dy=".71em" text-anchor="middle" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(223.574 423.333)">July</text>
-<text y="6" dy=".71em" text-anchor="middle" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(306.084 423.333)">August</text>
-<text y="6" dy=".71em" text-anchor="middle" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(388.593 423.333)">September</text>
-<text y="6" dy=".71em" text-anchor="middle" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(468.441 423.333)">October</text>
-<text y="6" dy=".71em" text-anchor="middle" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(550.951 423.333)">November</text>
-<text y="6" dy=".71em" text-anchor="middle" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(630.798 423.333)">December</text>
+<text y="6" dy=".71em" text-anchor="middle" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(60.985 423.333)">May</text>
+<text y="6" dy=".71em" text-anchor="middle" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(143.182 423.333)">June</text>
+<text y="6" dy=".71em" text-anchor="middle" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(222.727 423.333)">July</text>
+<text y="6" dy=".71em" text-anchor="middle" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(304.924 423.333)">August</text>
+<text y="6" dy=".71em" text-anchor="middle" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(387.121 423.333)">September</text>
+<text y="6" dy=".71em" text-anchor="middle" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(466.667 423.333)">October</text>
+<text y="6" dy=".71em" text-anchor="middle" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(548.864 423.333)">November</text>
+<text y="6" dy=".71em" text-anchor="middle" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(628.409 423.333)">December</text>
 <path fill="none" d="M-1 423.833H.5V.5H-1" filter="url(#xkcdify)" style="stroke:#000"/>
 <text x="-7" dy=".32em" text-anchor="end" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(0 352.778)">2k</text>
 <text x="-7" dy=".32em" text-anchor="end" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(0 282.222)">4k</text>
@@ -19,13 +19,13 @@
 <text x="-7" dy=".32em" text-anchor="end" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(0 141.111)">8k</text>
 <text x="-7" dy=".32em" text-anchor="end" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(0 70.555)">10k</text>
 <text x="-7" dy=".32em" text-anchor="end" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(0 0.000)">12k</text>
-<path fill="none" stroke="#dd4528" d="M0.000 423.333 L15.970 419.911 L34.601 419.135 L53.232 418.147 L71.863 416.736 L90.494 414.902 L109.125 413.737 L127.757 411.197 L146.388 409.963 L165.019 405.729 L183.650 403.542 L202.281 401.320 L220.913 394.864 L239.544 388.091 L258.175 379.765 L276.806 374.403 L295.437 369.534 L314.068 359.127 L332.700 356.341 L351.331 354.153 L369.962 350.731 L388.593 347.063 L407.224 344.558 L425.856 327.131 L444.487 302.507 L463.118 292.135 L481.749 272.626 L500.380 258.515 L519.011 240.418 L537.643 223.767 L556.274 206.763 L574.905 193.640 L593.536 177.130 L612.167 163.336 L630.798 154.128 L649.430 132.715 L668.061 85.549 L686.692 46.249 L700.000 23.918" filter="url(#xkcdify)"/>
+<path fill="none" stroke="#dd4528" d="M0.000 423.333 L15.909 419.911 L34.470 419.135 L53.030 418.147 L71.591 416.736 L90.152 414.902 L108.712 413.737 L127.273 411.197 L145.833 409.963 L164.394 405.729 L182.955 403.542 L201.515 401.320 L220.076 394.864 L238.636 388.091 L257.197 379.765 L275.758 374.403 L294.318 369.534 L312.879 359.127 L331.439 356.341 L350.000 354.153 L368.561 350.731 L387.121 347.063 L405.682 344.558 L424.242 327.131 L442.803 302.507 L461.364 292.135 L479.924 272.626 L498.485 258.515 L517.045 240.418 L535.606 223.767 L554.167 206.763 L572.727 193.640 L591.288 177.130 L609.848 163.336 L628.409 154.128 L646.970 132.715 L665.530 85.549 L684.091 46.249 L700.000 10.901" filter="url(#xkcdify)"/>
 <rect width="171" height="32" fill-opacity=".85" stroke="#000" stroke-width="2" filter="url(#xkcdify)" rx="5" ry="5" style="fill:#fff" transform="translate(8 5)"/>
 <g transform="translate(8 5)">
 <rect width="8" height="8" x="7" y="12" filter="url(#xkcdify)" rx="2" ry="2" style="fill:#dd4528"/>
 <text x="21" y="20" style="font-size:15px;fill:#000">django-admin-mcp</text>
 </g>
-<text x="700" y="411.333" text-anchor="end" style="font-size:16px;fill:#666">11,322 total</text>
+<text x="700" y="411.333" text-anchor="end" style="font-size:16px;fill:#666">11,691 total</text>
 </g>
 <text x="50%" y="30" text-anchor="middle" style="font-size:20px;font-weight:700;fill:#000">Download History</text>
 <text x="50%" y="523.333" text-anchor="middle" style="font-size:17px;fill:#000">Date</text>
