@@ -27,6 +27,7 @@ from django.forms.models import inlineformset_factory, modelform_factory
 from django.http import HttpRequest
 
 from django_admin_mcp.handlers.base import (
+    OperationDenied,
     check_inline_permission,
     check_permission,
     format_form_errors,
@@ -36,11 +37,29 @@ from django_admin_mcp.handlers.base import (
     is_missing_id,
     normalize_fk_fields,
     reject_unconsumed_keys,
+    require_deletable,
+    require_object_permission,
     resolve_registered_admin,
+    resolve_related_admin,
     safe_error_message,
     serialize_instance,
     shape_admin_form,
 )
+
+
+def _inline_queryset(inline_model: Any, inline: Any, inline_admin: Any, request: HttpRequest) -> models.QuerySet:
+    """
+    The inline rows a request may reach: those in both the child model's admin
+    queryset and the inline's own ``get_queryset()``.
+    """
+    if inline_admin is not None:
+        queryset = get_admin_queryset(inline_model, inline_admin, request)
+    else:
+        queryset = inline_model._default_manager.all()
+    # The inline's get_queryset() checks permissions, so it needs a user
+    if inline is not None and getattr(request, "user", None) is not None:
+        queryset = queryset.filter(pk__in=inline.get_queryset(request).values("pk"))
+    return queryset
 
 
 def _get_inline_data(obj: models.Model, admin: Any, request: HttpRequest) -> dict[str, list[dict[str, Any]]]:
@@ -48,10 +67,10 @@ def _get_inline_data(obj: models.Model, admin: Any, request: HttpRequest) -> dic
     Get inline related objects for a model instance.
 
     Inlines the requesting user may not view are omitted — per the inline's
-    own ``has_view_permission`` and, when the inline model has a registered
-    admin, that admin's too — and rows come from the registered admin's
-    queryset scope (issue #91). Rows of inline models without a registered
-    admin are serialized under the inline's ``fields``/``exclude``.
+    own ``has_view_permission`` and, when the inline model has an admin, that
+    admin's too — and rows come from the queryset scope of both (issue #91).
+    Rows of inline models without a registered MCP admin are serialized under
+    the inline's ``fields``/``exclude``.
 
     Args:
         obj: The parent model instance.
@@ -75,7 +94,7 @@ def _get_inline_data(obj: models.Model, admin: Any, request: HttpRequest) -> dic
         fk_name = getattr(inline_class, "fk_name", None)
 
         # Omit inlines the user may not view (issue #91)
-        inline_admin = resolve_registered_admin(inline_model)
+        inline_admin = resolve_related_admin(inline_model)
         if not check_inline_permission(inline_class, admin, request, obj, "view"):
             continue
         if not check_permission(request, inline_admin, "view"):
@@ -92,12 +111,14 @@ def _get_inline_data(obj: models.Model, admin: Any, request: HttpRequest) -> dic
                     break
 
         if fk_field:
-            # Get related objects within the inline admin's queryset scope
-            related_name = fk_field.name
-            filter_kwargs = {related_name: obj}
-            related_objects = get_admin_queryset(inline_model, inline_admin, request).filter(**filter_kwargs)
+            # Get related objects within the inline's and its admin's queryset scope
+            inline = _instantiate_inline(inline_class, admin)
+            related_objects = _inline_queryset(inline_model, inline, inline_admin, request).filter(
+                **{fk_field.name: obj}
+            )
+            field_config = resolve_registered_admin(inline_model) or inline_class
             inlines_data[inline_model._meta.model_name] = [
-                serialize_instance(related_obj, inline_admin or inline_class) for related_obj in related_objects
+                serialize_instance(related_obj, field_config) for related_obj in related_objects
             ]
 
     return inlines_data
@@ -227,6 +248,7 @@ def _parse_inline_rows(
     items: list,
     model_name: str,
     inline_class: Any,
+    inline_admin: Any,
     admin: Any,
     request: HttpRequest,
     permission_obj: models.Model | None,
@@ -268,9 +290,11 @@ def _parse_inline_rows(
             errors.append(_inline_error(model_name, "Cannot combine _delete with data", row))
             continue
 
-        # Per-operation permission on the inline model
-        if not check_inline_permission(inline_class, admin, request, permission_obj, row.op) or (
-            delete and not can_delete
+        # Per-operation permission on the inline and on the child model's own admin
+        if (
+            not check_inline_permission(inline_class, admin, request, permission_obj, row.op)
+            or not check_permission(request, inline_admin, row.op)
+            or (delete and not can_delete)
         ):
             errors.append(
                 _inline_error(
@@ -286,6 +310,15 @@ def _parse_inline_rows(
                 errors.append(
                     _inline_error(model_name, f"{model_name} not found for this parent", row, code="not_found")
                 )
+                continue
+            # The same object-level and cascade checks as the child's own update/delete tools
+            try:
+                if delete:
+                    require_deletable(request, inline_admin, [row.instance], model_name)
+                else:
+                    require_object_permission(request, inline_admin, "change", row.instance, model_name)
+            except OperationDenied as e:
+                errors.append(_inline_error(model_name, row=row, **e.payload))
                 continue
             if row.instance.pk in seen:
                 errors.append(_inline_error(model_name, f"Duplicate operation for {model_name} {item_id}", row))
@@ -338,7 +371,7 @@ def _check_inline_count(
 
 
 def _bind_inline_formset(
-    formset_class: Any, inline_model: Any, parent_obj: models.Model, rows: list[_Row]
+    formset_class: Any, inline_model: Any, parent_obj: models.Model, rows: list[_Row], existing: models.QuerySet
 ) -> tuple[Any, set[str]]:
     """
     Bind the admin's formset to the caller's rows.
@@ -378,7 +411,7 @@ def _bind_inline_formset(
         data=post,
         instance=parent_obj,
         prefix=prefix,
-        queryset=inline_model._default_manager.filter(pk__in=[row.instance.pk for row in rows if row.instance]),
+        queryset=existing.filter(pk__in=[row.instance.pk for row in rows if row.instance]),
     )
     # Counted over every row of the parent by _check_inline_count() instead
     formset.validate_min = False
@@ -465,9 +498,10 @@ def prepare_inline_formsets(
     which makes the parent and its inline rows succeed or fail together.
 
     On top of the formset's own validation, each operation is checked against
-    the inline's add/change/delete permission, existing rows are looked up
-    within the parent (issue #92), and min_num/max_num are enforced on the
-    resulting row count (issues #61, #62).
+    the add/change/delete permission of the inline and of the child model's
+    admin, existing rows are looked up within the parent (issue #92) and both
+    of their querysets, and min_num/max_num are enforced on the resulting row
+    count (issues #61, #62).
 
     Args:
         parent_obj: The parent instance; unsaved when ``change`` is False.
@@ -510,16 +544,20 @@ def prepare_inline_formsets(
             formset_class = _build_inline_formset_class(
                 inline_class, inline_model, admin, request, permission_obj, inline=inline
             )
-            fk_name = formset_class.fk.name
+            inline_admin = resolve_related_admin(inline_model)
+            existing = _inline_queryset(inline_model, inline, inline_admin, request)
+            siblings = inline_model._default_manager.all()
             if change:
-                existing = inline_model._default_manager.filter(**{fk_name: parent_obj})
+                of_parent = {formset_class.fk.name: parent_obj}
+                existing, siblings = existing.filter(**of_parent), siblings.filter(**of_parent)
             else:
-                existing = inline_model._default_manager.none()
+                existing, siblings = existing.none(), siblings.none()
 
             rows = _parse_inline_rows(
                 items,
                 model_name,
                 inline_class,
+                inline_admin,
                 admin,
                 request,
                 permission_obj,
@@ -527,13 +565,14 @@ def prepare_inline_formsets(
                 bool(getattr(formset_class, "can_delete", False)),
                 write.errors,
             )
+            # Counted over all of the parent's rows, so a hidden row still takes up a place
             count_error = _check_inline_count(
-                rows, model_name, inline, inline_class, request, permission_obj, existing.count()
+                rows, model_name, inline, inline_class, request, permission_obj, siblings.count()
             )
             if count_error:
                 write.errors.append(count_error)
 
-            formset, reserved = _bind_inline_formset(formset_class, inline_model, parent_obj, rows)
+            formset, reserved = _bind_inline_formset(formset_class, inline_model, parent_obj, rows, existing)
             if inline is not None:
                 readonly_fields = get_readonly_field_names(inline, request, permission_obj)
                 prepopulated_fields = get_prepopulated_fields(inline, request)

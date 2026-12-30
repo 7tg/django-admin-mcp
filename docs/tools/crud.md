@@ -486,8 +486,8 @@ The `inlines` parameter maps inline model names to lists of operations:
 Inline rows are validated with the admin's own formsets (`InlineModelAdmin.get_formset()`), so the inline's form, `fields`/`exclude`, `get_readonly_fields()` and formset-level validation all apply, and they are saved through `ModelAdmin.save_formset()`.
 
 - **All or nothing.** The parent and every inline operation are validated first and saved in one transaction. Any inline error rejects the whole call: the parent change is not saved either, and the response is an [inline error](#inline-errors) instead of a success.
-- Each operation is checked against the inline's own `add`/`change`/`delete` permission (`"code": "permission_denied"`).
-- Existing rows are looked up within the parent; an `id` belonging to another parent is `"code": "not_found"`.
+- Each operation is checked against the `add`/`change`/`delete` permission of the inline and, when the child model has a `ModelAdmin` of its own, of that admin too, including per-object rules and, for deletes, the rows the delete would cascade to (`"code": "permission_denied"`).
+- Existing rows are looked up within the parent and within both the inline's and the child admin's `get_queryset()`; an `id` belonging to another parent, or hidden by either queryset, is `"code": "not_found"`.
 - The inline's `min_num`/`max_num` are enforced on the resulting object count (`"code": "max_num_exceeded"` / `"code": "min_num_violated"`).
 - An inline name the admin does not declare is `"code": "unknown_inline"`.
 - Inline `data` follows the same rules as top-level `data`: read-only and unknown keys are rejected, datetimes take one ISO 8601 string. The foreign key to the parent is set automatically.
