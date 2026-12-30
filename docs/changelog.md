@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.1] - 2026-12-30
+
+Security release: inline operations now follow the child model's own access rules. Upgrade if you expose a parent model whose inline rows are restricted by a `get_queryset()` or by the child's `ModelAdmin` permissions.
+
+### Security
+- **Inline writes can no longer reach rows the token may not touch.** `inlines` in `create_*` and `update_*` checked only the inline's own permissions, so a token allowed to change the parent could add, change or delete child rows that the inline's `get_queryset()`, the child `ModelAdmin`'s `get_queryset()`, or its `has_add/change/delete_permission()` denied it. Rows outside either queryset are now `not_found`, and model-level, object-level and delete-cascade checks of the child's admin apply as they do in the child's own tools. Reported by Ugur Celik ([@ucsurf](https://github.com/ucsurf)).
+- **`include_inlines` honors the inline's `get_queryset()`**, and the child's admin applies even when it is registered only with the default admin site and not exposed to MCP.
+
+### Changed
+- If the child model has a `ModelAdmin` that denies add, change or delete, inline operations of that kind are refused even where the inline itself allows them. Grant the permission on the child's `ModelAdmin` to allow them.
+
 ## [0.12.0] - 2026-11-24
 
 Models and the server can now describe themselves to MCP clients, and custom field types from packages like django-markitup and django-polymorphic work end to end.
