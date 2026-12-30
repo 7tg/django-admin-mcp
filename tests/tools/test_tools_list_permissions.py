@@ -47,7 +47,7 @@ async def list_tools_rpc(token):
         "/api/",
         data=json.dumps(payload),
         content_type="application/json",
-        headers={"Authorization": f"Bearer {token.plaintext_token}"},
+        AUTHORIZATION=f"Bearer {token.plaintext_token}",
     )
     return response.status_code, json.loads(response.content)
 

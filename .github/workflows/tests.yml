@@ -50,8 +50,10 @@ jobs:
         uv pip install Django==${{ matrix.django-version }}.*
 
     - name: Run pytest
+      # --no-sync: a plain "uv run" reinstalls the locked Django over the matrix version
       run: |
-        uv run pytest --cov=django_admin_mcp --cov-report=xml --cov-report=term
+        uv run --no-sync python -c "import django; v = django.__version__; print(v); assert v.startswith('${{ matrix.django-version }}.')"
+        uv run --no-sync pytest --cov=django_admin_mcp --cov-report=xml --cov-report=term
     
     - name: Upload coverage to Codecov
       uses: codecov/codecov-action@v7

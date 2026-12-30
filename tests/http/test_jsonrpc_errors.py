@@ -25,7 +25,7 @@ async def post_mcp(payload, token, raw=None):
         "/api/",
         data=raw if raw is not None else json.dumps(payload),
         content_type="application/json",
-        headers={"Authorization": f"Bearer {token.plaintext_token}"},
+        AUTHORIZATION=f"Bearer {token.plaintext_token}",
     )
 
 
