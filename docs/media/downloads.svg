@@ -4,28 +4,25 @@
 <rect width="800" height="533.333" fill="#fff"/>
 <g transform="translate(70 60)">
 <path fill="none" d="M.5.5h700" filter="url(#xkcdify)" style="stroke:#000" transform="translate(0 423.333)"/>
-<text y="6" dy=".71em" text-anchor="middle" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(60.526 423.333)">May</text>
-<text y="6" dy=".71em" text-anchor="middle" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(142.105 423.333)">June</text>
-<text y="6" dy=".71em" text-anchor="middle" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(221.053 423.333)">July</text>
-<text y="6" dy=".71em" text-anchor="middle" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(302.632 423.333)">August</text>
-<text y="6" dy=".71em" text-anchor="middle" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(384.211 423.333)">September</text>
-<text y="6" dy=".71em" text-anchor="middle" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(463.158 423.333)">October</text>
-<text y="6" dy=".71em" text-anchor="middle" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(544.737 423.333)">November</text>
-<text y="6" dy=".71em" text-anchor="middle" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(623.684 423.333)">December</text>
+<text y="6" dy=".71em" text-anchor="middle" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(60.300 423.333)">May</text>
+<text y="6" dy=".71em" text-anchor="middle" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(141.573 423.333)">June</text>
+<text y="6" dy=".71em" text-anchor="middle" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(220.225 423.333)">July</text>
+<text y="6" dy=".71em" text-anchor="middle" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(301.498 423.333)">August</text>
+<text y="6" dy=".71em" text-anchor="middle" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(382.772 423.333)">September</text>
+<text y="6" dy=".71em" text-anchor="middle" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(461.423 423.333)">October</text>
+<text y="6" dy=".71em" text-anchor="middle" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(542.697 423.333)">November</text>
+<text y="6" dy=".71em" text-anchor="middle" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(621.348 423.333)">December</text>
 <path fill="none" d="M-1 423.833H.5V.5H-1" filter="url(#xkcdify)" style="stroke:#000"/>
-<text x="-7" dy=".32em" text-anchor="end" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(0 352.778)">2k</text>
-<text x="-7" dy=".32em" text-anchor="end" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(0 282.222)">4k</text>
-<text x="-7" dy=".32em" text-anchor="end" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(0 211.667)">6k</text>
-<text x="-7" dy=".32em" text-anchor="end" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(0 141.111)">8k</text>
-<text x="-7" dy=".32em" text-anchor="end" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(0 70.555)">10k</text>
-<text x="-7" dy=".32em" text-anchor="end" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(0 0.000)">12k</text>
-<path fill="none" stroke="#dd4528" d="M0.000 423.333 L15.789 419.911 L34.211 419.135 L52.632 418.147 L71.053 416.736 L89.474 414.902 L107.895 413.737 L126.316 411.197 L144.737 409.963 L163.158 405.729 L181.579 403.542 L200.000 401.320 L218.421 394.864 L236.842 388.091 L255.263 379.765 L273.684 374.403 L292.105 369.534 L310.526 359.127 L328.947 356.341 L347.368 354.153 L365.789 350.731 L384.211 347.063 L402.632 344.558 L421.053 327.131 L439.474 302.507 L457.895 292.135 L476.316 272.626 L494.737 258.515 L513.158 240.418 L531.579 223.767 L550.000 206.763 L568.421 193.640 L586.842 177.130 L605.263 163.336 L623.684 154.128 L642.105 132.715 L660.526 85.549 L678.947 46.249 L697.368 6.350 L700.000 0.000" filter="url(#xkcdify)"/>
+<text x="-7" dy=".32em" text-anchor="end" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(0 282.222)">5k</text>
+<text x="-7" dy=".32em" text-anchor="end" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(0 141.111)">10k</text>
+<text x="-7" dy=".32em" text-anchor="end" style="font-family:xkcd;font-size:16px;fill:#000" transform="translate(0 0.000)">15k</text>
+<path fill="none" stroke="#dd4528" d="M0.000 423.333 L15.730 420.595 L34.082 419.975 L52.434 419.184 L70.787 418.055 L89.139 416.588 L107.491 415.657 L125.843 413.625 L144.195 412.637 L162.547 409.250 L180.899 407.500 L199.251 405.722 L217.603 400.558 L235.955 395.139 L254.307 388.479 L272.659 384.189 L291.011 380.294 L309.363 371.969 L327.715 369.739 L346.067 367.989 L364.419 365.252 L382.772 362.317 L401.124 360.313 L419.476 346.371 L437.828 326.672 L456.180 318.375 L474.532 302.768 L492.884 291.479 L511.236 277.001 L529.588 263.680 L547.940 250.077 L566.292 239.578 L584.644 226.370 L602.996 215.335 L621.348 207.969 L639.700 190.839 L658.052 153.105 L676.404 121.666 L694.757 89.747 L700.000 83.763" filter="url(#xkcdify)"/>
 <rect width="171" height="32" fill-opacity=".85" stroke="#000" stroke-width="2" filter="url(#xkcdify)" rx="5" ry="5" style="fill:#fff" transform="translate(8 5)"/>
 <g transform="translate(8 5)">
 <rect width="8" height="8" x="7" y="12" filter="url(#xkcdify)" rx="2" ry="2" style="fill:#dd4528"/>
 <text x="21" y="20" style="font-size:15px;fill:#000">django-admin-mcp</text>
 </g>
-<text x="700" y="411.333" text-anchor="end" style="font-size:16px;fill:#666">12,000 total</text>
+<text x="700" y="411.333" text-anchor="end" style="font-size:16px;fill:#666">12,032 total</text>
 </g>
 <text x="50%" y="30" text-anchor="middle" style="font-size:20px;font-weight:700;fill:#000">Download History</text>
 <text x="50%" y="523.333" text-anchor="middle" style="font-size:17px;fill:#000">Date</text>
